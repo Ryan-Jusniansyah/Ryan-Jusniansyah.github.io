@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" style="scroll-behavior:smooth">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ryan Jusniansyah | IT Support, Web Developer & Data Analyst</title>
+<meta name="description" content="Portfolio of Ryan Jusniansyah, an Informatics graduate focused on IT Support, Web Development, and Data Analysis.">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>tailwind.config={theme:{extend:{fontFamily:{sans:['"Plus Jakarta Sans"','Inter','system-ui','sans-serif']},colors:{navy:{900:'#0a1128',800:'#0f1b3d',700:'#16254f'},brand:{400:'#4da3ff',500:'#2f7df6',600:'#1f63d8'}}}}}</script>
+<style>
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box}
+html{scroll-padding-top:5rem}body{background:#0a1128;margin:0}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}.rv.in{opacity:1;transform:none}
+.grid-bg{background-image:linear-gradient(rgba(77,163,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(77,163,255,.07) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse at 60% 30%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse at 60% 30%,#000 30%,transparent 75%)}
+.grad-text{background:linear-gradient(90deg,#4da3ff,#7c9cff 50%,#38e1ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}.fl{animation:fl 6s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.fl{animation:none}.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto!important}}
+</style>
+</head>
+<body class="font-sans text-slate-300 antialiased">
+<div id="root"></div>
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<script>
+const {useState,useEffect,useRef}=React;const html=htm.bind(React.createElement);
+const P={mail:["M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z","m22 7-10 5L2 7"],
+github:["M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4","M9 18c-4.51 2-5-2-7-2"],
+linkedin:["M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z","M2 9h4v12H2z","M4 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"],
+download:["M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4","m7 10 5 5 5-5","M12 15V3"],
+arrow:["M5 12h14","m12 5 7 7-7 7"],menu:["M4 6h16","M4 12h16","M4 18h16"],x:["M18 6 6 18","m6 6 12 12"],
+code:["m16 18 6-6-6-6","m8 6-6 6 6 6"],term:["m4 17 6-6-6-6","M12 19h8"],check:["M20 6 9 17l-5-5"],chart:["M3 3v18h18","M7 16v-3","M12 16V8","M17 16v-6"]};
+const Ic=({n,s=20})=>html`<svg width=${s} height=${s} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n].map((d,i)=>html`<path key=${i} d=${d}/>`)}</svg>`;
+
+const CV_URL="assets/CV-Ryan-Jusniansyah.pdf",EMAIL="anasfuad50@gmail.com",LINKEDIN="https://www.linkedin.com/in/ryan-jusniansyah",GITHUB="https://github.com/Ryan-Jusniansyah";
+const links=["Home","About","Skills","Experience","Projects","Contact"];
+
+function Reveal({children,cls=""}){const r=useRef();useEffect(()=>{const o=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&(x.target.classList.add("in"),o.unobserve(x.target))),{threshold:.12});o.observe(r.current);return()=>o.disconnect()},[]);return html`<div ref=${r} class=${"rv "+cls}>${children}</div>`}
+function Section({id,title,kicker,light,children}){return html`<section id=${id} class=${"py-20 sm:py-28 "+(light?"bg-slate-50 text-slate-600":"bg-navy-900")}><div class="mx-auto max-w-6xl px-5 sm:px-8"><${Reveal}><p class="text-sm font-semibold uppercase tracking-widest text-brand-500">${kicker}</p><h2 class=${"mt-2 text-3xl sm:text-4xl font-extrabold "+(light?"text-navy-900":"text-white")}>${title}</h2><span class="mt-4 block h-1 w-14 rounded-full bg-gradient-to-r from-brand-500 to-cyan-400"></span><//><div class="mt-12">${children}</div></div></section>`}
+function Btn({href,primary,children,...r}){return html`<a href=${href} ...${r} class=${"inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition "+(primary?"bg-brand-500 text-white hover:bg-brand-600":"border border-white/20 text-white hover:bg-white/10")}>${children}</a>`}
+
+function Navbar(){const[o,setO]=useState(false),[sc,setSc]=useState(false);useEffect(()=>{const f=()=>setSc(scrollY>10);f();addEventListener("scroll",f);return()=>removeEventListener("scroll",f)},[]);
+return html`<header class=${"sticky top-0 z-50 transition "+(sc||o?"bg-navy-900/90 backdrop-blur border-b border-white/10":"")}><nav class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8"><a href="#home" class="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-brand-500 to-cyan-400 font-extrabold text-white shadow-lg shadow-brand-500/30">RJ</a>
+<ul class="hidden gap-8 md:flex">${links.map(l=>html`<li key=${l}><a href=${"#"+l.toLowerCase()} class="text-sm font-medium text-slate-300 hover:text-brand-400">${l}</a></li>`)}</ul>
+<button class="md:hidden text-white" aria-label="Toggle menu" onClick=${()=>setO(!o)}><${Ic} n=${o?"x":"menu"} s=${26}/></button></nav>
+${o&&html`<ul class="space-y-1 px-5 pb-4 md:hidden">${links.map(l=>html`<li key=${l}><a onClick=${()=>setO(false)} href=${"#"+l.toLowerCase()} class="block rounded-lg px-3 py-3 text-slate-200 hover:bg-white/5">${l}</a></li>`)}</ul>`}</header>`}
+
+const PHOTO_URL="assets/rian.jpg";
+function Photo(){const[bad,setBad]=useState(false);
+return html`<div class="relative"><div class="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-brand-500/40 to-cyan-400/20 blur-2xl"></div>
+<div class="relative aspect-[3/4] overflow-hidden rounded-[1.75rem] border border-brand-500/30 bg-gradient-to-b from-navy-700 to-navy-800 shadow-2xl shadow-brand-500/20"><div class="grid-bg absolute inset-0"></div>
+${bad?html`<div class="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center text-slate-400"><svg width="96" height="180" viewBox="0 0 96 180" fill="currentColor" class="text-white/15" aria-hidden="true"><circle cx="48" cy="22" r="18"/><path d="M20 50h56l6 70h-12l-4 56H58V128h-20v48H30l-4-56H14z"/></svg><p class="text-sm font-semibold text-white">Your full-body photo here</p><p class="text-xs">Save it as <span class="font-mono text-brand-400">assets/ryan-full-body.png</span></p></div>`:html`<img src=${PHOTO_URL} alt="Ryan Jusniansyah in formal attire" onError=${()=>setBad(true)} class="absolute inset-0 h-full w-full object-cover object-top"/>`}</div>
+<div class="absolute -bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-white/15 bg-navy-900/90 px-4 py-2 text-xs font-semibold text-white backdrop-blur">IT Support · Web Developer · Data Analyst</div></div>`}
+
+function Hero(){const soc=[["linkedin",LINKEDIN,"LinkedIn"],["github",GITHUB,"GitHub"],["mail","mailto:"+EMAIL,"Email"]];
+return html`<section id="home" class="relative overflow-hidden"><div class="grid-bg pointer-events-none absolute inset-0"></div><div class="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full bg-brand-500/25 blur-3xl"></div><div class="pointer-events-none absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-cyan-400/10 blur-3xl"></div>
+<div class="relative mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-2">
+<div><p class="inline-block rounded-full border border-brand-500/40 bg-brand-500/10 px-4 py-1 text-sm font-medium text-brand-400">IT Support | Web Developer | Data Analyst</p>
+<h1 class="mt-5 text-4xl font-extrabold leading-tight text-white sm:text-5xl lg:text-6xl">Building Solutions Through <span class="grad-text">Technology.</span></h1>
+<p class="mt-3 text-lg font-semibold text-white">Ryan Jusniansyah</p>
+<p class="mt-4 max-w-xl text-base leading-relaxed text-slate-400 sm:text-lg">An Informatics Graduate passionate about IT Support, Web Development, and Data Analysis, focused on solving technical problems and building functional, user-friendly digital experiences.</p>
+<div class="mt-8 flex flex-wrap gap-3"><${Btn} primary href=${CV_URL} download><${Ic} n="download" s=${18}/> Download CV<//><${Btn} href="#projects">View Projects <${Ic} n="arrow" s=${18}/><//></div>
+<div class="mt-10 grid max-w-md grid-cols-3 gap-3">${[["3.54","GPA"],["3","Focus Areas"],["4","Experiences"]].map(([a,b])=>html`<div key=${b} class="rounded-xl border border-white/10 bg-white/5 px-4 py-3"><p class="text-2xl font-extrabold text-white">${a}</p><p class="text-xs text-slate-400">${b}</p></div>`)}</div>
+<div class="mt-6 flex gap-3">${soc.map(([n,h,l])=>html`<a key=${n} href=${h} target="_blank" rel="noopener noreferrer" aria-label=${l} class="grid h-11 w-11 place-items-center rounded-xl border border-white/15 text-slate-300 transition hover:border-brand-400 hover:text-brand-400"><${Ic} n=${n}/></a>`)}</div></div>
+<div class="fl mx-auto w-full max-w-sm pb-4"><${Photo}/></div></div></section>`}
+
+function About(){const hl=["Troubleshooting","Technical Support","Computer Networking","Frontend Development","Data Analysis","Problem Solving"];
+return html`<${Section} id="about" kicker="About Me" title="Technical problem solver, web builder, data thinker." light>
+<div class="grid gap-10 lg:grid-cols-5"><${Reveal} cls="lg:col-span-3 space-y-4 text-lg leading-relaxed"><p>I am an Informatics graduate from Mulawarman University with a GPA of 3.54, building a career at the intersection of IT Support, Web Development, and Data Analysis.</p>
+<p>My hands-on experience includes diagnosing hardware and software issues, maintaining computers, setting up networks, and assisting users with everyday technical problems. Alongside that, I design and build responsive, user-friendly websites using modern frontend tools. I also enjoy turning raw data into clear insights through cleaning, querying, and visualization to support better decisions.</p>
+<p>I enjoy understanding the root of a problem and turning it into a clear, working solution. I am looking for opportunities as an IT Support, Technical Support, IT Staff, Junior Web Developer, Frontend Developer, or Junior Data Analyst.</p><//>
+<${Reveal} cls="lg:col-span-2"><div class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200"><h3 class="font-bold text-navy-900">Core strengths</h3><ul class="mt-4 space-y-3">${hl.map(h=>html`<li key=${h} class="flex items-center gap-3 font-medium text-navy-800"><span class="grid h-6 w-6 place-items-center rounded-full bg-brand-500/10 text-brand-500"><${Ic} n="check" s=${14}/></span>${h}</li>`)}</ul></div><//></div><//>`}
+
+function Skills(){const g=[["IT Support","term",["Hardware & Software Troubleshooting","Computer Maintenance","Network Installation & Configuration","Technical Support","Operating System Installation"]],
+["Web Development","code",["HTML","CSS","JavaScript","React","Laravel","Bootstrap","Responsive Web Design"]],
+["Data Analysis","chart",["Data Cleaning & Preparation","SQL Querying (MySQL)","Spreadsheet Analysis","Data Visualization","Reporting & Insights"]],
+["Tools & Technologies","check",["Git & GitHub","Visual Studio Code","MySQL","Microsoft Office","Google Workspace"]]];
+return html`<${Section} id="skills" kicker="Skills" title="What I bring to the team"><div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">${g.map(([t,i,s])=>html`<${Reveal} key=${t}><div class="h-full rounded-2xl border border-white/10 bg-gradient-to-b from-navy-700 to-navy-800 p-6 transition hover:-translate-y-1 hover:border-brand-500/60 hover:shadow-lg hover:shadow-brand-500/10"><div class="grid h-11 w-11 place-items-center rounded-xl bg-brand-500/15 text-brand-400"><${Ic} n=${i}/></div><h3 class="mt-4 text-lg font-bold text-white">${t}</h3><div class="mt-4 flex flex-wrap gap-2">${s.map(x=>html`<span key=${x} class="rounded-lg bg-white/5 px-3 py-1.5 text-sm text-slate-300">${x}</span>`)}</div></div><//>`)}</div><//>`}
+
+function Experience(){const e=[["IT Technician","Warna Warni Komputer","Diagnosed and repaired hardware and software issues, installed operating systems, performed routine computer maintenance, and supported customers with clear technical guidance. Built hands-on troubleshooting and customer service skills."],
+["Laboratory Assistant","Informatics Laboratory, Mulawarman University","Assisted lab sessions, prepared and maintained computer equipment, and helped students with practical coursework. Strengthened technical communication, patience, and team coordination."],
+["Frontend Web Developer","STMIK Samarinda","Developed responsive website interfaces with HTML, CSS, JavaScript, and modern frameworks, focusing on usability across devices. Improved skills in frontend architecture and collaboration."],
+["Enumerator","Stakeholder Satisfaction Survey, PT Pupuk Kalimantan Timur","Collected survey data from stakeholders accurately and professionally in the field. Developed attention to detail, communication, and responsibility in handling data."]];
+return html`<${Section} id="experience" kicker="Work Experience" title="Where I have applied my skills" light><ol class="relative space-y-6 border-l-2 border-brand-500/30 pl-6 sm:pl-8">${e.map(([r,c,d])=>html`<li key=${r} class="relative"><span class="absolute -left-[33px] top-6 h-4 w-4 rounded-full border-4 border-slate-50 bg-brand-500 sm:-left-[41px]"></span><${Reveal}><div class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 transition hover:-translate-y-0.5 hover:shadow-md hover:ring-brand-500/40"><h3 class="text-lg font-bold text-navy-900">${r}</h3><p class="text-sm font-semibold text-brand-600">${c}</p><p class="mt-3 leading-relaxed">${d}</p></div><//></li>`)}</ol><//>`}
+
+function Projects(){const p=[["MulAR","Location-Based Augmented Reality Application","An AR application that shows location-based information on the user’s surroundings, built as an Informatics final project.",["Augmented Reality","Mobile","Geolocation"],"from-brand-500 to-indigo-600"],
+["STIMIK Samarinda - Campus Profile & Student Registration","Website","A responsive campus profile site with an online student registration flow that is easy to use on any device.",["HTML","CSS","JavaScript","Laravel","MySQL"],"from-sky-500 to-brand-600"],
+["Personal Portfolio Website","React + Tailwind CSS","A clean, responsive portfolio that presents my skills, experience, and projects to recruiters.",["React","Tailwind CSS"],"from-blue-600 to-navy-700"],
+["More IT & Web Projects","Various","A collection of smaller web, networking, and support projects from coursework and practice.",["Web","Networking","Support"],"from-slate-500 to-navy-700"]];
+return html`<${Section} id="projects" kicker="Projects" title="Selected work"><div class="grid gap-6 md:grid-cols-2">${p.map(([n,s,d,t,g])=>html`<${Reveal} key=${n}><article class="flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-navy-800 transition hover:-translate-y-1 hover:border-brand-500/60"><div class=${"grid h-40 place-items-center bg-gradient-to-br text-white/80 "+g}><span class="grid h-20 w-20 place-items-center rounded-2xl bg-white/15 ring-1 ring-white/30"><${Ic} n="code" s=${40}/></span></div><div class="flex flex-1 flex-col p-6"><h3 class="text-lg font-bold text-white">${n}</h3><p class="text-sm font-medium text-brand-400">${s}</p><p class="mt-3 flex-1 leading-relaxed text-slate-400">${d}</p><div class="mt-4 flex flex-wrap gap-2">${t.map(x=>html`<span key=${x} class="rounded-md bg-brand-500/10 px-2.5 py-1 text-xs font-medium text-brand-400">${x}</span>`)}</div><a href=${GITHUB} target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-brand-400">View Details <${Ic} n="arrow" s=${16}/></a></div></article><//>`)}</div><//>`}
+
+function Education(){return html`<${Section} id="education" kicker="Education" title="Academic background" light><${Reveal}><div class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 sm:flex sm:items-center sm:justify-between"><div><h3 class="text-xl font-bold text-navy-900">Bachelor’s Degree in Informatics</h3><p class="mt-1 font-medium text-brand-600">Universitas Mulawarman</p></div><p class="mt-4 rounded-xl bg-navy-900 px-5 py-3 text-lg font-bold text-white sm:mt-0">GPA 3.54 / 4.00</p></div><//><//>`}
+
+function Contact(){const[sent,setSent]=useState(false);
+const submit=e=>{e.preventDefault();const f=new FormData(e.target);location.href=`mailto:${EMAIL}?subject=${encodeURIComponent("Portfolio message from "+f.get("name"))}&body=${encodeURIComponent(f.get("message")+"\n\n"+f.get("email"))}`;setSent(true)};
+const inp="w-full rounded-xl border border-white/15 bg-navy-800 px-4 py-3 text-white placeholder-slate-500 outline-none focus:border-brand-400";
+return html`<${Section} id="contact" kicker="Contact" title="Let’s Connect and Build Something Meaningful."><div class="grid gap-10 lg:grid-cols-2"><${Reveal} cls="space-y-4"><p class="max-w-md text-lg text-slate-400">Open to IT Support, Technical Support, IT Staff, Junior Web Developer, Frontend Developer, and Data Analyst roles.</p>
+${[["mail",EMAIL,"mailto:"+EMAIL],["linkedin","LinkedIn",LINKEDIN],["github","GitHub",GITHUB]].map(([n,l,h])=>html`<a key=${n} href=${h} target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 text-white hover:text-brand-400"><span class="grid h-11 w-11 place-items-center rounded-xl bg-brand-500/15 text-brand-400"><${Ic} n=${n}/></span>${l}</a>`)}<//>
+<${Reveal}><form onSubmit=${submit} class="space-y-4"><input name="name" required placeholder="Your name" class=${inp}/><input name="email" type="email" required placeholder="Your email" class=${inp}/><textarea name="message" required rows="5" placeholder="Your message" class=${inp}></textarea><button class="rounded-xl bg-brand-500 px-6 py-3 font-semibold text-white transition hover:bg-brand-600">Send Message</button>${sent&&html`<p class="text-sm text-emerald-300">Your email app should open with the message ready to send.</p>`}</form><//></div><//>`}
+
+function App(){return html`<${React.Fragment}><${Navbar}/><main><${Hero}/><${About}/><${Skills}/><${Experience}/><${Projects}/><${Education}/><${Contact}/></main><footer class="border-t border-white/10 bg-navy-900 py-8 text-center text-sm text-slate-500">© 2026 Ryan Jusniansyah. All rights reserved.</footer><//>`}
+ReactDOM.createRoot(document.getElementById("root")).render(html`<${App}/>`);
+</script>
+</body>
+</html>
